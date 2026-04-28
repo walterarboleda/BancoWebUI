@@ -31,5 +31,8 @@ builder.Services.AddCors(options => {
 var app = builder.Build();
 app.UseCors(); // Debe ir antes de MapControllers
 
+# Referencias
+
+https://learn.microsoft.com/en-us/dotnet/architecture/microservices/secure-net-microservices-web-applications/
 
 
