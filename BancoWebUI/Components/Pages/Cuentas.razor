@@ -1,0 +1,76 @@
+﻿@page "/cuentas"
+@using BancoWebUI.Models
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+<h3>Gestión de Cuentas Bancarias</h3>
+
+@if (cuentas == null)
+{
+    <p><em>Cargando datos...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Número de Cuenta</th>
+                <th>Titular</th>
+                <th>Saldo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in cuentas)
+            {
+                <tr>
+                    <td>@c.NumeroCuenta</td>
+                    <td>@c.Titular</td>
+                    <td>@c.Saldo.ToString("C")</td>
+                    <td>
+                        <button class="btn btn-danger" @onclick="() => Eliminar(c.Id)">Eliminar</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<hr />
+<h4>Nueva Cuenta</h4>
+<div class="row">
+    <div class="col-md-4">
+        <input class="form-control" @bind="nuevaCuenta.NumeroCuenta" placeholder="Número de Cuenta" />
+        <input class="form-control mt-2" @bind="nuevaCuenta.Titular" placeholder="Titular" />
+        <input class="form-control mt-2" type="number" @bind="nuevaCuenta.Saldo" placeholder="Saldo Inicial" />
+        <button class="btn btn-primary mt-3" @onclick="CrearCuenta">Guardar Cuenta</button>
+    </div>
+</div>
+
+@code {
+    private List<Cuenta>? cuentas;
+    private Cuenta nuevaCuenta = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarCuentas();
+    }
+
+    private async Task CargarCuentas()
+    {
+        cuentas = await Http.GetFromJsonAsync<List<Cuenta>>("api/cuentas");
+    }
+
+    private async Task CrearCuenta()
+    {
+        await Http.PostAsJsonAsync("api/cuentas", nuevaCuenta);
+        nuevaCuenta = new(); // Limpiar formulario
+        await CargarCuentas(); // Refrescar lista
+    }
+
+    private async Task Eliminar(int id)
+    {
+        await Http.DeleteAsync($"api/cuentas/{id}");
+        await CargarCuentas();
+    }
+}
