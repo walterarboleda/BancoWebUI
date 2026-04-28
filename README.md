@@ -35,4 +35,7 @@ app.UseCors(); // Debe ir antes de MapControllers
 
 https://learn.microsoft.com/en-us/dotnet/architecture/microservices/secure-net-microservices-web-applications/
 
+https://learn.microsoft.com/es-es/aspnet/core/tutorials/razor-pages/razor-pages-start?view=aspnetcore-10.0&tabs=visual-studio
+
+
 
